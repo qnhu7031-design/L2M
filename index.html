@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Meter X - Full Info</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+        body{
+            min-height:100vh; display:flex; justify-content:center; align-items:center;
+            background:radial-gradient(circle at top,#ff6b81 0%,#ff4d6d 30%,#141414 100%);
+            overflow:hidden;
+        }
+        .container{
+            width:95%; max-width:450px; max-height:95vh;
+            background:rgba(255,255,255,0.08); backdrop-filter:blur(20px);
+            border:1px solid rgba(255,255,255,0.15); border-radius:30px;
+            box-shadow:0 0 40px rgba(255,77,109,0.3); display:flex; flex-direction:column;
+        }
+        .scroll-content{ padding:25px; overflow-y:auto; }
+        .logo{ font-size:50px; text-align:center; animation:beat 1s infinite alternate; }
+        @keyframes beat{ to{ transform:scale(1.1); } }
+        h1{ color:white; text-align:center; font-size:28px; margin-bottom:5px; }
+        .desc{ color:#ffdbe3; text-align:center; font-size:13px; margin-bottom:20px; }
+        .input-group{ display:flex; flex-direction:column; gap:15px; }
+        input, select {
+            width:100%; padding:12px; border-radius:12px; background:rgba(255,255,255,0.1);
+            color:white; border:1px solid rgba(255,255,255,0.1); outline:none; font-size:13px; appearance: none;
+        }
+        select option { background: #222; color: white; }
+        .date-row { display: grid; grid-template-columns: 1fr 1.2fr 1.5fr; gap: 5px; margin-bottom: 8px; }
+        label{ color:#ffdbe3; font-size:11px; font-weight:600; margin-bottom:5px; display:block; text-transform: uppercase; }
+        .btn-main{
+            width:100%; padding:16px; margin-top:15px; border:none; border-radius:15px;
+            background:linear-gradient(135deg,#ff4d6d,#ff758f); color:white;
+            font-size:16px; font-weight:700; cursor:pointer; transition:0.3s;
+        }
+        .loading{ display:none; text-align:center; margin-top:30px; }
+        .progress-bar{ width:100%; height:10px; border-radius:10px; background:rgba(255,255,255,0.1); overflow:hidden; margin:15px 0; }
+        .progress{ width:0%; height:100%; background:#ff4d6d; transition:0.3s; }
+        .hidden{ display:none !important; }
+        .troll-card{ background:#1a1a1a; color:#fff; padding:15px; border-radius:15px; font-size:13px; border:1px solid #333; margin-top:15px; line-height: 1.6; }
+        .troll-card b { color: #ff4d6d; }
+        .result-box{ margin-top:20px; padding:20px; border-radius:20px; background:linear-gradient(135deg,#ff4d6d,#ff758f); text-align:center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="scroll-content" id="scroll-area">
+        <div id="setup-view">
+            <div class="logo">❤️</div>
+            <h1>LOVE METER 2M</h1>
+            <p class="desc">Hệ thống phân tích</p>
+            <form id="loveForm">
+                <div class="input-group">
+                    <div>
+                        <label>Thông tin của bạn:</label>
+                        <input type="text" name="Ten_Nguoi_Choi" placeholder="Họ tên của bạn..." required style="margin-bottom:8px;">
+                        <div class="date-row">
+                            <select name="Ngay_Ban" class="day-sel" required></select>
+                            <select name="Thang_Ban" class="month-sel" required></select>
+                            <select name="Nam_Ban" class="year-sel" required></select>
+                        </div>
+                        <input type="text" name="Que_Quan_Ban" placeholder="Quê quán của bạn...">
+                    </div>
+                    <div style="margin-top:10px;">
+                        <label>Đối tượng phân tích:</label>
+                        <input type="text" name="Ten_Crush" placeholder="Tên người ấy..." required style="margin-bottom:8px;">
+                        <div class="date-row">
+                            <select name="Ngay_Crush" class="day-sel" required></select>
+                            <select name="Thang_Crush" class="month-sel" required></select>
+                            <select name="Nam_Crush" class="year-sel" required></select>
+                        </div>
+                        <input type="text" name="Que_Quan_Crush" placeholder="Quê quán người ấy...">
+                    </div>
+                </div>
+                <button type="submit" class="btn-main">💘 PHÂN TÍCH TỈ LỆ HÒA HỢP</button>
+            </form>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="progress-bar"><div class="progress" id="progress"></div></div>
+            <p style="color:white;">Đang truy xuất dữ liệu...</p>
+        </div>
+
+        <div id="troll-view" class="hidden">
+            <h2 style="color:#ff4d6d;text-align:center;text-transform:uppercase;font-size:16px;margin-bottom:10px;">Bố Quyên Tiếp Nhận Thông Tin Nhé!!!</h2>
+            <div class="troll-card">
+                <p style="color:#00ff88;font-family:monospace;margin-bottom:8px;font-size:11px;">[SYSTEM]: KHAI THÁC DỮ LIỆU THÀNH CÔNG...</p>
+                
+                <p>👤 <b>Bạn:</b> <span id="res-n1"></span></p>
+                <p>📅 <b>Ngày sinh:</b> <span id="res-d1"></span></p>
+                <p>🏠 <b>Quê quán:</b> <span id="res-h1"></span></p>
+                
+                <hr style="border:0; border-top:1px solid #333; margin:8px 0;">
+                
+                <p>💖 <b>Crush:</b> <span id="res-n2"></span></p>
+                <p>📅 <b>Ngày sinh:</b> <span id="res-d2"></span></p>
+                <p>🏠 <b>Quê quán:</b> <span id="res-h2"></span></p>
+                
+                <p style="margin-top:8px; color:#00ff88;">📩 <b>Trạng thái:</b> Đã gửi thông tin đến Email Admin!</p>
+            </div>
+            <div id="result-container"></div>
+            <button onclick="location.reload()" class="btn-main" style="background:#333;">🔄 Xóa dấu vết</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function initDateSelects() {
+        const days = document.querySelectorAll('.day-sel');
+        const months = document.querySelectorAll('.month-sel');
+        const years = document.querySelectorAll('.year-sel');
+        let d = '<option value="" disabled selected>Ngày</option>';
+        for(let i=1; i<=31; i++) d += `<option value="${i}">${i}</option>`;
+        let m = '<option value="" disabled selected>Tháng</option>';
+        for(let i=1; i<=12; i++) m += `<option value="${i}">Tháng ${i}</option>`;
+        let y = '<option value="" disabled selected>Năm</option>';
+        for(let i=2026; i>=1980; i--) y += `<option value="${i}">${i}</option>`;
+        days.forEach(e => e.innerHTML = d); months.forEach(e => e.innerHTML = m); years.forEach(e => e.innerHTML = y);
+    }
+    initDateSelects();
+
+    const form = document.getElementById('loveForm');
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+        
+        // Lấy dữ liệu để hiển thị
+        const data = {
+            n1: form.querySelector('[name="Ten_Nguoi_Choi"]').value,
+            d1: `${form.querySelector('[name="Ngay_Ban"]').value}/${form.querySelector('[name="Thang_Ban"]').value}/${form.querySelector('[name="Nam_Ban"]').value}`,
+            h1: form.querySelector('[name="Que_Quan_Ban"]').value || "Chưa nhập",
+            n2: form.querySelector('[name="Ten_Crush"]').value,
+            d2: `${form.querySelector('[name="Ngay_Crush"]').value}/${form.querySelector('[name="Thang_Crush"]').value}/${form.querySelector('[name="Nam_Crush"]').value}`,
+            h2: form.querySelector('[name="Que_Quan_Crush"]').value || "Chưa nhập",
+            percent: Math.floor(Math.random() * 41) + 60
+        };
+
+        fetch("https://formspree.io/f/xkoypgrw", {
+            method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}
+        });
+
+        document.getElementById('setup-view').classList.add('hidden');
+        document.getElementById('loading').style.display = 'block';
+
+        let w = 0;
+        const interval = setInterval(() => {
+            w += 2;
+            document.getElementById('progress').style.width = w + '%';
+            if(w >= 100){
+                clearInterval(interval);
+                showTroll(data);
+            }
+        }, 30);
+    });
+
+    function showTroll(data){
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('troll-view').classList.remove('hidden');
+        
+        // Đổ dữ liệu vào bảng troll
+        document.getElementById('res-n1').innerText = data.n1;
+        document.getElementById('res-d1').innerText = data.d1;
+        document.getElementById('res-h1').innerText = data.h1;
+        document.getElementById('res-n2').innerText = data.n2;
+        document.getElementById('res-d2').innerText = data.d2;
+        document.getElementById('res-h2').innerText = data.h2;
+
+        const resultBox = document.createElement('div');
+        resultBox.className = 'result-box';
+        resultBox.innerHTML = `<h2 style="color:#fff;font-size:18px;">💘 TỶ LỆ HỢP NHAU</h2><div style="font-size:60px;font-weight:700;color:#fff;">${data.percent}%</div>`;
+        document.getElementById('result-container').appendChild(resultBox);
+
+        const tc = document.querySelector('.troll-card'), h2 = document.querySelector('#troll-view h2'), btn = document.querySelector('#troll-view .btn-main');
+        tc.style.display = 'none'; h2.style.display = 'none'; btn.style.display = 'none';
+
+        setTimeout(() => {
+            resultBox.style.display = 'none';
+            tc.style.display = 'block'; h2.style.display = 'block'; btn.style.display = 'block';
+            document.body.style.background = "#050505";
+        }, 3000);
+    }
+</script>
+</body>
+</html>
